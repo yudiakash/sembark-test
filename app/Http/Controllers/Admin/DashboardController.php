@@ -1,0 +1,19 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
+
+class DashboardController extends Controller
+{
+    public function index()
+    {
+        $data = [
+            'title' => 'Admin Dashboard',
+            'totalMembers' => \App\Models\User::where('role','member')->count(),
+        ];
+
+        return view('admin.dashboard', $data);
+    }
+}
